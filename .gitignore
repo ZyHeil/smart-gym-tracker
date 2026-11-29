@@ -1,0 +1,6 @@
+# Abaikan file kompilasi C 
+*.o 
+*.exe 
+*.out 
+build/
+.vscode/
