@@ -55,16 +55,4 @@ typedef struct
   double kalori_terbakar;
 } SesiLatihan;
 
-
-
-
-
-
-
-
-
-
-
-
-
 #endif
