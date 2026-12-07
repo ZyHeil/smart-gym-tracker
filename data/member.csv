@@ -1,0 +1,8 @@
+id_member,nama,usia,berat_kg,tinggi_cm,bmi,tipe_member
+M001,Mile Svilar,25,85.0,189.0,23.80,2 (PREMIUM)
+M002,Angelino,27,69.0,171.0,23.60,1 (BASIC)
+M003,Mats Hummels,35,92.0,191.0,25.22,3 (VIP)
+M004,Lorenzo Pellegrini,28,77.0,186.0,22.26,3 (VIP)
+M005,Artem Dovbyk,27,88.0,189.0,24.64,2 (PREMIUM)
+M006,Paulo Dybala,31,73.0,177.0,23.30,3 (VIP)
+M007,Budi Kopling,36,67.0,167.0,24.02,1 (BASIC)
