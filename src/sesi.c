@@ -59,22 +59,22 @@ void input_sesi_latihan(SesiLatihan daftar_sesi[], int *jumlah_sesi) {
         printf("Masukkan Durasi Latihan (menit): ");
         if (scanf("%d", &sesi_baru->durasi_menit) != 1 || sesi_baru->durasi_menit <= 0) {
             printf("[WARNING] Durasi harus berupa angka positif!\n");
-            bersihkan_buffer();
+            bersihkan_buffer_sesi();
             sesi_baru->durasi_menit = 0;
         }
     } while (sesi_baru->durasi_menit <= 0);
-    bersihkan_buffer();
+    bersihkan_buffer_sesi();
 
     // Input Estimasi Kalori Terbakar 
     do {
         printf("Masukkan Estimasi Kalori Terbakar (kcal): ");
         if (scanf("%lf", &sesi_baru->kalori_terbakar) != 1 || sesi_baru->kalori_terbakar < 0.0) {
             printf("[!] Kalori tidak valid!\n");
-            bersihkan_buffer();
+            bersihkan_buffer_sesi();
             sesi_baru->kalori_terbakar = -1.0;
         }
     } while (sesi_baru->kalori_terbakar < 0.0);
-    bersihkan_buffer();
+    bersihkan_buffer_sesi();
 
     // Jumlah sesi terdaftar
     (*jumlah_sesi)++;
