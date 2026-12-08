@@ -103,3 +103,52 @@ void input_member_baru(MemberGym daftar_member[], int *jumlah_member) {
     printf("\n[SUCCESS] Member %s (%s) berhasil terdaftar!\n", m.nama, m.id_member);
     printf("Skor BMI: %.2f (%s)\n", m.bmi, dapatkan_kategori_bmi(m.bmi));
 }
+
+//fungsi pembaruan data fisik
+int update_fisik_member(MemberGym *member, double berat_baru, double tinggi_baru) {
+    if (member == NULL) {
+        printf("\n[ERROR] Pointer member bernilai NULL!\n");
+        return 0;
+    }
+
+    if (berat_baru < 20.0 || berat_baru > 300.0 || tinggi_baru < 50.0 || tinggi_baru > 250.0) {
+        printf("\n[ERROR] Data fisik baru di luar rentang valid!\n");
+        return 0;
+    }
+
+    member->berat_kg = berat_baru;
+    member->tinggi_cm = tinggi_baru;
+    member->bmi = hitung_bmi(member->berat_kg, member->tinggi_cm);
+
+    return 1;
+}
+
+//fungsi tampilkan tabel semua member
+void tampilkan_semua_member(const MemberGym daftar_member[], int jumlah_member) {
+    if (jumlah_member == 0) {
+        printf("\n[INFO] Belum ada data member yang terdaftar.\n");
+        return;
+    }
+
+    printf("\n====================================================================================================\n");
+    printf("                                  DAFTAR MEMBER GYM TERDAFTAR                                       \n");
+    printf("====================================================================================================\n");
+    printf("| %-3s | %-6s | %-20s | %-4s | %-8s | %-9s | %-6s | %-11s | %-8s |\n",
+           "No", "ID", "Nama Member", "Usia", "Berat(kg)", "Tinggi(cm)", "BMI", "Kategori", "Status");
+    printf("----------------------------------------------------------------------------------------------------\n");
+
+    for (int i = 0; i < jumlah_member; i++) {
+        printf("| %-3d | %-6s | %-20s | %-4d | %-8.1f | %-9.1f | %-6.2f | %-11s | %-8s |\n",
+               i + 1,
+               daftar_member[i].id_member,
+               daftar_member[i].nama,
+               daftar_member[i].usia,
+               daftar_member[i].berat_kg,
+               daftar_member[i].tinggi_cm,
+               daftar_member[i].bmi,
+               dapatkan_kategori_bmi(daftar_member[i].bmi),
+               dapatkan_nama_membership(daftar_member[i].tipe_member));
+    }
+    printf("====================================================================================================\n");
+    printf("Total Member Terdaftar: %d orang\n", jumlah_member);
+}
