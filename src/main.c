@@ -33,7 +33,7 @@ int main(){
     printf("5. Pencarian Member dan Riwayat Sesi\n");
     printf("6. Urutkan Sesi By Kalori\n");
     printf("7. Hitung Rekap Toral Kalori Member\n");
-    printf("8. Simpan Data dan Close Program");
+    printf("8. Simpan Data dan Close Program\n");
     printf("========================================================\n");
     printf("Pilih Menu (0-7): ");
 
