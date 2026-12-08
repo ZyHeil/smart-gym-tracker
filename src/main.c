@@ -5,6 +5,8 @@
 
 int main(){
   //Deklarasi variabel
+  PersonalTrainer daftar_trainer[MAX_TRAINER];
+  int jumlah_trainer = 0;
   MemberGym daftar_member[MAX_MEMBER];
   int jumlah_member = 0;
 
@@ -21,6 +23,8 @@ int main(){
   int c;
 
   baca_data_dari_file(daftar_member, &jumlah_member, "data/member.csv");
+  baca_sesi_dari_file(daftar_sesi, &jumlah_sesi, "data/sesi.csv");
+  baca_trainer_dari_file(daftar_trainer, &jumlah_trainer, "data/trainer.csv");
 
   do {
     printf("\n========================================================\n");
@@ -32,7 +36,7 @@ int main(){
     printf("4. Catat sesi latihan\n");
     printf("5. Pencarian Member dan Riwayat Sesi\n");
     printf("6. Urutkan Sesi By Kalori\n");
-    printf("7. Hitung Rekap Toral Kalori Member\n");
+    printf("7. Hitung Rekap Total Kalori Member\n");
     printf("0. Simpan Data dan Close Program\n");
     printf("========================================================\n");
     printf("Pilih Menu (0-7): ");
@@ -55,84 +59,130 @@ int main(){
       break;
 
     case 3:
-      if (jumlah_member == 0){
+      if (jumlah_member == 0) {
         printf("\n[!] Belum ada member yang terdaftar [!]\n");
         break;
       }
 
       printf("\nMasukkan ID member yang akan diupdate: ");
-      scanf("%99s", target_id);
+      scanf("%9s", target_id);
+      while ((c = getchar()) != '\n' && c != EOF);
 
       idx = cari_member_by_id(daftar_member, jumlah_member, target_id);
-      if (idx != -1){
+      if (idx != -1) {
+        
         printf("Masukkan berat badan baru (kg): ");
-        scanf("%lf", &berat_baru);
+        if (scanf("%lf", &berat_baru) != 1) {
+          printf("\n[!] Input berat badan harus berupa angka [!]\n");
+          while ((c = getchar()) != '\n' && c != EOF);
+          break;
+        }
+
+        
         printf("Masukkan tinggi badan baru (cm): ");
-        scanf("%lf", &tinggi_baru);
+        if (scanf("%lf", &tinggi_baru) != 1) {
+          printf("\n[!] Input tinggi badan harus berupa angka [!]\n");
+          while ((c = getchar()) != '\n' && c != EOF);
+          break;
+        }
 
         if (update_fisik_member(&daftar_member[idx], berat_baru, tinggi_baru)) {
           printf("\n[v] Data fisik member %s berhasil diupdate! [v]\n", daftar_member[idx].nama);
+          simpan_data_ke_file(daftar_member, jumlah_member, "data/member.csv");
         }
-      }
-      else {
+      } else {
         printf("\n[!] Member dengan id %s tidak ditemukan [!]\n", target_id);
       }
       break;
     
     case 4:
-      input_sesi_latihan(daftar_sesi, &jumlah_sesi);
+      input_sesi_latihan(daftar_sesi, &jumlah_sesi, daftar_member, jumlah_member, daftar_trainer, jumlah_trainer);
+      simpan_sesi_ke_file(daftar_sesi, jumlah_sesi, "data/sesi.csv");
       break;
 
     case 5:
-      if (jumlah_member == 0){
+      if (jumlah_member == 0) {
         printf("\n[!] Belum ada data member untuk dicari [!]\n");
         break;
       }
       printf("\nMasukkan ID member yang dicari: ");
-      scanf("%99s", target_id);
+      scanf("%9s", target_id);
+      while ((c = getchar()) != '\n' && c != EOF);
 
       idx = cari_member_by_id(daftar_member, jumlah_member, target_id);
-      if (idx != -1){
+      if (idx != -1) {
         printf("\n[v] Data member ditemukan: [v]\n");
         printf("ID Member : %s\n", daftar_member[idx].id_member);
         printf("Nama      : %s\n", daftar_member[idx].nama);
         printf("Usia      : %d tahun\n", daftar_member[idx].usia);
         printf("BMI       : %.2lf\n", daftar_member[idx].bmi);
-      }
-      else {
+
+        // Menampilkan riwayat sesi latihan member tersebut
+        printf("\n--- Riwayat Sesi Latihan (%s) ---\n", daftar_member[idx].id_member);
+        int ketemu_sesi = 0;
+        for (int i = 0; i < jumlah_sesi; i++) {
+          if (strcmp(daftar_sesi[i].id_member, target_id) == 0) {
+            printf("ID Sesi: %d | Tanggal: %s | Trainer: %s | Durasi: %d mnt | Kalori: %.2lf kcal\n",
+                   daftar_sesi[i].id_sesi,
+                   daftar_sesi[i].tanggal,
+                   daftar_sesi[i].id_trainer,
+                   daftar_sesi[i].durasi_menit,
+                   daftar_sesi[i].kalori_terbakar);
+            ketemu_sesi++;
+          }
+        }
+        if (ketemu_sesi == 0) {
+          printf("Belum ada riwayat sesi untuk member ini.\n");
+        }
+      } else {
         printf("\n[!] Member dengan ID %s tidak ditemukan.\n", target_id);
       }
       break;
 
     case 6:
-      if (jumlah_member == 0){
+      if (jumlah_sesi == 0){
         printf("\n[!] Belum ada riwayat sesi latihan untuk diurutkan.[!]\n");
       }
       else {
-        urutkan_sesi_by_kalori(daftar_sesi, jumlah_member);
+        urutkan_sesi_by_kalori(daftar_sesi, jumlah_sesi);
         tampilkan_semua_sesi(daftar_sesi, jumlah_sesi);
       }
       break;
     
     case 7:
-      if (jumlah_sesi == 0){
-        printf("\n[!] Belum ada riwayar sesi latihan [!]\n");
+      if (jumlah_member == 0) {
+        printf("\n[!] Belum ada data member terdaftar [!]\n");
+        break;
       }
-      else {
-        total_kalori = hitung_total_kalori_rekursif(daftar_sesi, jumlah_sesi - 1);
+      if (jumlah_sesi == 0) {
+        printf("\n[!] Belum ada riwayat sesi latihan [!]\n");
+        break;
+      }
+
+      printf("\nMasukkan ID member untuk rekap kalori: ");
+      scanf("%9s", target_id);
+      while ((c = getchar()) != '\n' && c != EOF);
+
+      idx = cari_member_by_id(daftar_member, jumlah_member, target_id);
+      if (idx != -1) {
+        total_kalori = hitung_total_kalori_rekursif(daftar_sesi, jumlah_sesi - 1, target_id);
         printf("\n========================================================\n");
-        printf(" Total akumulasi kalori terbakar (rekursif): %.2lf kcal \n", total_kalori);
-        printf("\n========================================================\n");
+        printf(" Member : %s (%s)\n", daftar_member[idx].nama, daftar_member[idx].id_member);
+        printf(" Total akumulasi kalori terbakar (rekursif): %.2lf kcal\n", total_kalori);
+        printf("========================================================\n");
+      } else {
+        printf("\n[!] Member dengan ID %s tidak ditemukan [!]\n", target_id);
       }
       break;
 
     case 0:
       simpan_data_ke_file(daftar_member, jumlah_member, "data/member.csv");
+      simpan_sesi_ke_file(daftar_sesi, jumlah_sesi, "data/sesi.csv");
       printf("\n[v] Seluruh data berhasil disimpan!. Bye bye [v]\n");
       break;
 
     default:
-      printf("\n[!] Piliha menu tidak valid (0-7). Silahkan coba lagi [!]\n");
+      printf("\n[!] Pilihan menu tidak valid (0-7). Silahkan coba lagi [!]\n");
       break;
     }
   } while (pilihan != 0);

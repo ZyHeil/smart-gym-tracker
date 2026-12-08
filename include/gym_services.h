@@ -1,6 +1,6 @@
 #ifndef GYM_SERVICES_H
 #define GYM_SERVICES_H
-#include "gym_types.h"
+#include "../include/gym_types.h"
 
 
 /* ==Fungsi-fungsi untuk layanan member dan trainer== */
@@ -22,14 +22,14 @@ int update_fisik_member(MemberGym *member, double berat_baru, double tinggi_baru
 /* ==Fungsi-fungsi untuk layanan sesi== */
 
 //catat sesi latihan
-void input_sesi_latihan(SesiLatihan daftar_sesi[], int *jumlah_sesi);
+void input_sesi_latihan(SesiLatihan daftar_sesi[], int *jumlah_sesi, const MemberGym daftar_member[], 
+                        int jumlah_member, const PersonalTrainer daftar_trainer[], int jumlah_trainer);
 
 //menampilkan seluruh riwayat sesi latihan 
 void tampilkan_semua_sesi(const SesiLatihan daftar_sesi[], int jumlah_sesi);
 
 //Rekap total Kalori
-double hitung_total_kalori_rekursif(const SesiLatihan daftar_sesi[], int index);
-
+double hitung_total_kalori_rekursif(const SesiLatihan daftar_sesi[], int index, const char target_id[]);
 
 
 /* ==Fungsi-fungsi untuk file handling== */
@@ -42,9 +42,14 @@ void urutkan_sesi_by_kalori(SesiLatihan daftar_sesi[], int jumlah_sesi);
 
 //Simpan data dari ram ke csv
 int simpan_data_ke_file(const MemberGym daftar_member[], int jumlah_member, const char *nama_file);
+int simpan_sesi_ke_file(const SesiLatihan daftar_sesi[], int jumlah_sesi, const char *nama_file);
 
 //membaca data file saat buka
 int baca_data_dari_file(MemberGym daftar_member[], int *jumlah_member, const char *nama_file);
+int baca_sesi_dari_file(SesiLatihan daftar_sesi[], int *jumlah_sesi, const char *nama_file);
+
+//membaca file trainer
+int baca_trainer_dari_file(PersonalTrainer daftar_trainer[], int *jumlah_trainer, const char *nama_file);
 
 
 #endif 

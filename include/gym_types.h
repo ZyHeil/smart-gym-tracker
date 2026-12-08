@@ -3,7 +3,7 @@
 
 //Batas Maksimum Kapasitas Memory
 #define MAX_MEMBER 100
-#define MAX_TRAINER 50
+#define MAX_TRAINER 20
 #define MAX_SESI 200
 #define MAX_STRING 100
 
@@ -26,7 +26,7 @@ typedef enum {
 
 //Buat personal trainer
 typedef struct {
-  char id_trainer[MAX_STRING];
+  char id_trainer[10];
   char nama[MAX_STRING];
   char spesialisasi[MAX_STRING];
   StatusTrainer status;
@@ -34,7 +34,7 @@ typedef struct {
 
 //Buat Member Gym
 typedef struct {
-  char id_member[MAX_STRING];
+  char id_member[10];
   char nama[MAX_STRING];
   int usia;
   double berat_kg;
@@ -48,9 +48,9 @@ typedef struct {
 typedef struct 
 {
   int id_sesi;
-  char id_member[MAX_STRING];
-  char id_trainer[MAX_STRING];
-  char tanggal[MAX_STRING];
+  char id_member[10];
+  char id_trainer[10];
+  char tanggal[15];
   int durasi_menit;
   double kalori_terbakar;
 } SesiLatihan;

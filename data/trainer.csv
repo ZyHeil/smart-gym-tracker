@@ -1,4 +1,4 @@
 id_trainer,nama,spesialisasi,status
-T001,Claudio Ranieri,Strength & Bodybuilding,2 (BUSY)
-T002,Paolo Benetti,Weight Loss & Cardio,2 (BUSY)
-T003,Sergio Spalla,Functional & Rehabilitation,1 (AVAILABLE)
+T001,Claudio Ranieri,Strength & Bodybuilding,1 (BUSY)
+T002,Paolo Benetti,Weight Loss & Cardio,1 (BUSY)
+T003,Sergio Spalla,Functional & Rehabilitation,0 (AVAILABLE)

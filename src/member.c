@@ -49,9 +49,17 @@ void input_member_baru(MemberGym daftar_member[], int *jumlah_member) {
     printf("        REGISTRASI MEMBER BARU          \n");
     printf("========================================\n");
 
-    printf("Masukkan ID Member (contoh: M001): ");
-    scanf("%99s", m.id_member);
-    bersihkan_buffer_member();
+    while (1) {
+        printf("Masukkan ID Member (contoh: M008): ");
+        scanf("%9s", m.id_member);
+        bersihkan_buffer_member();
+        if (cari_member_by_id(daftar_member, *jumlah_member, m.id_member) != -1) {
+            printf("[!] ID Member %s sudah terdaftar! Gunakan ID lain.\n", m.id_member);
+        } 
+        else {
+            break;
+        }
+    }   
 
     printf("Masukkan Nama Lengkap: ");
     if (fgets(m.nama, sizeof(m.nama), stdin) != NULL) {
