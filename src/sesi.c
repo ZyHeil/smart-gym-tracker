@@ -2,7 +2,7 @@
 #include <string.h>
 #include "../include/gym_services.h"
 
-void bersihkan_buffer(void) {
+void bersihkan_buffer_sesi(void) {
     int c;
     while ((c = getchar()) != '\n' && c != EOF);
 }

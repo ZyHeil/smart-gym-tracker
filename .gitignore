@@ -1,6 +1,8 @@
-# Abaikan file kompilasi C 
+# Abaikan file kompilasi C
 *.o 
 *.exe 
 *.out 
+
+# folder config
 build/
 .vscode/

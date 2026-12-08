@@ -37,7 +37,7 @@ int main(){
     printf("========================================================\n");
     printf("Pilih Menu (0-7): ");
 
-    if (scanf("%d", &pilihan != 1 )) {
+    if (scanf("%d", &pilihan ) != 1) {
       printf("[!] Input harus berupa angka! [!]\n");
       while ((c = getchar()) != '\n' && c != EOF);
       pilihan = -1;
@@ -75,7 +75,7 @@ int main(){
         }
       }
       else {
-        printf("\n[!] Member dengan id %s tidak ditemukan [!]\n");
+        printf("\n[!] Member dengan id %s tidak ditemukan [!]\n", target_id);
       }
       break;
     

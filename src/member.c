@@ -4,7 +4,7 @@
 #include "../include/gym_services.h"
 
 //membersihkan sisa input enter
-void bersihkan_buffer(void) {
+void bersihkan_buffer_member(void) {
     int c;
     while ((c = getchar()) != '\n' && c != EOF);
 }
